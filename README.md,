@@ -1,0 +1,54 @@
+# EEG Eye State Classification
+
+This project classifies **Eyes Open vs Eyes Closed** using EEG signals from the **UCI / Kaggle EEG Eye State dataset** recorded with 14 channels of an Emotiv EEG headset.
+
+---
+
+## 🔍 Overview
+- Dataset: 14-channel EEG signals
+- Target: Eye state  
+  - `0` → Open  
+  - `1` → Closed
+- Model: RandomForestClassifier
+- Test Accuracy: ~93%
+
+The model identifies patterns mostly in **occipital and frontal EEG channels**, which aligns with neurophysiology (visual + oculomotor activity).
+
+---
+
+## 📂 Project Structure
+
+main.py # Train & evaluate model
+live_demo.py # Webcam overlay demo
+requirements.txt
+data/ # Place EEG Eye State.arff here (ignored in git)
+plots/ # Confusion matrix & feature importance (generated)
+eeg_eye_state_model.pkl # Saved model (generated)
+
+
+
+## ▶️ Usage
+
+**1) Install**
+``` 
+python -m venv venv
+source venv/bin/activate    # Windows: venv\Scripts\activate
+pip install -r requirements.txt
+Put dataset here:
+
+ 
+data/EEG Eye State.arff
+2) Train
+ 
+python main.py
+3) Live Demo (Webcam Overlay)
+ 
+python live_demo.py
+Press q to exit.
+
+Sample Results
+
+Test Accuracy: 93%
+Confusion Matrix:
+[[1581   70]
+ [ 129 1216]]
